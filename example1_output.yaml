@@ -1,0 +1,23 @@
+statements:
+- name: db_host
+  type: var
+  value: localhost
+- name: db_port
+  type: var
+  value: 5432
+- name: db_name
+  type: var
+  value: myapp
+- name: db_users
+  type: var
+  value: &id001
+  - admin
+  - user1
+  - user2
+- name: database_config
+  type: var
+  value:
+    host: localhost
+    name: myapp
+    port: 5432
+    users: *id001
