@@ -1,7 +1,7 @@
 import sys
 import argparse
 import yaml
-from parser import Parser, ParseError
+from parser import parse_config, ParseError
 
 
 def main():
@@ -15,8 +15,7 @@ def main():
         input_text = sys.stdin.read()
         
         # Парсить
-        p = Parser(input_text)
-        result = p.parse()
+        result = parse_config(input_text)
         
         # Вывести в YAML
         with open(args.output, 'w', encoding='utf-8') as f:

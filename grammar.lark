@@ -1,0 +1,27 @@
+start: statement*
+
+statement: "var" NAME "=" value
+
+?value: number
+      | string
+      | array
+      | dict
+      | reference
+
+number: /[+-]?\d+/
+
+string: ESCAPED_STRING
+
+array: "{" value ("." value)* "."? "}" | "{" "}"
+
+dict: "dict" "(" dict_item ("," dict_item)* ","? ")" | "dict" "(" ")"
+
+dict_item: NAME "=" value
+
+reference: "[" NAME "]"
+
+NAME: /[a-zA-Z_]\w*/
+
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
